@@ -124,6 +124,14 @@ const projectGalleries = {
       { src: "images/lostandfound-report.png", caption: "Lost & Found — Report an Item" },
       { src: "images/lostandfound-verify.png", caption: "Lost & Found — Old Westbury Campus Verification" }
     ]
+  },
+  odor: {
+    portrait: false,
+    items: [
+      { src: "images/odor-comparison.png", caption: "Odor Prediction — Random Forest vs OpenPOM on the same scaffold split" },
+      { src: "images/odor-per-label.png", caption: "Odor Prediction — ROC-AUC across the 83 scored descriptors" },
+      { src: "images/odor-molecules.png", caption: "Odor Prediction — Predicting scent from a molecule's structure" }
+    ]
   }
 };
 

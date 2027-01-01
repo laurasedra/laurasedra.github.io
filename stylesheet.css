@@ -609,7 +609,7 @@ footer {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 58%;
+  width: min(58%, 420px);
   height: 260px;
   border-radius: 12px;
   overflow: hidden;
@@ -657,7 +657,7 @@ footer {
 }
 
 .coverflow-stage.is-portrait .coverflow-slide {
-  width: 280px;
+  width: min(280px, 32%);
   height: 590px;
   border-radius: 26px;
 }
@@ -885,7 +885,7 @@ textarea {
   }
 
   .coverflow-stage.is-portrait .coverflow-slide {
-    width: 215px;
+    width: min(215px, 34%);
     height: 450px;
     border-radius: 22px;
   }
