@@ -916,6 +916,17 @@ textarea {
   }
 }
 
+@media (max-width: 430px) {
+  .coverflow-stage.is-portrait {
+    height: 320px;
+  }
+
+  .coverflow-stage.is-portrait .coverflow-slide {
+    height: 290px;
+    border-radius: 16px;
+  }
+}
+
 /* Switch top navigation to a collapsible hamburger menu on narrow screens */
 @media (max-width: 600px) {
   .nav-mobile-bar {
