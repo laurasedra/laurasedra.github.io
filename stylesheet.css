@@ -1,0 +1,1109 @@
+/* FONTS & BASE LAYOUT */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap');
+
+body {
+  margin: 0;
+  min-height: 100vh; /* Ensures footer stays at the bottom on short pages */
+  background-color: rgb(235, 233, 234);
+  color: #262024;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Flex wrapper so main content expands and pushes the footer to the bottom */
+.container {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.content {
+  padding: 8px 20px 24px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Serif headings paired with clean sans-serif body text */
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+h1 {
+  text-align: center;
+  color: rgb(155, 6, 6);
+  font-size: 2.3rem;
+  margin: 4px 0 12px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  text-align: center;
+  color: rgb(155, 6, 6);
+  font-size: 1.65rem;
+  margin: 0 0 14px;
+}
+
+h3 {
+  color: rgb(145, 26, 26);
+  text-align: center;
+  font-size: 1.3rem;
+  margin: 0 0 10px;
+}
+
+a {
+  color: rgb(145, 26, 26);
+}
+
+figure {
+  text-align: center;
+}
+
+figcaption {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* Live date/time bar above the footer (updated every second by script.js) */
+#datetime {
+  text-align: right;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  color: #5a5055;
+}
+
+/* Floating Back to Top button (hidden until user scrolls past 50px) */
+#backToTop {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgb(155, 6, 6);
+  background-color: rgb(235, 218, 232);
+  color: rgb(110, 15, 15);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* Dark/Light mode toggle positioned just below the top nav bar */
+#themeToggle {
+  order: -1; /* Placed near the top because header.php is included after .content */
+  align-self: flex-end;
+  margin: 10px 20px -28px 0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #d5c5ce;
+  background-color: #ffffff;
+  color: rgb(145, 26, 26);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* NAVIGATION & FOOTER */
+.navigation {
+  display: flex;
+  flex-direction: column;
+  order: -1; /* Visually moves the nav bar to the top of .container */
+  background-color: rgb(235, 218, 232);
+}
+
+/* Mobile brand + hamburger bar (hidden on desktop) */
+.nav-mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+}
+
+.nav-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: rgb(155, 6, 6);
+}
+
+.menu-toggle {
+  background: none;
+  border: 1px solid rgb(155, 6, 6);
+  border-radius: 8px;
+  color: rgb(155, 6, 6);
+  font-size: 1.35rem;
+  line-height: 1;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.navigation a {
+  flex: 1;
+  text-align: center;
+  padding: 11px 16px;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.navigation a:hover {
+  background-color: rgb(202, 168, 185);
+  color: rgb(10, 9, 9);
+}
+
+.navigation a:active {
+  background-color: rgb(212, 203, 204);
+  color: rgb(10, 9, 9);
+}
+
+/* Highlights whichever page the user is currently viewing */
+.navigation a.current {
+  background-color: rgb(155, 6, 6);
+  color: white;
+}
+
+footer {
+  background-color: rgb(235, 218, 232);
+  color: rgb(110, 95, 100);
+  padding: 14px 20px;
+  text-align: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-icons a {
+  display: inline-flex;
+  align-items: center;
+  color: rgb(145, 26, 26);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.footer-icons a:hover {
+  color: rgb(10, 9, 9);
+  transform: scale(1.15);
+}
+
+
+/* SHARED CARD BLOCKS & BUTTONS */
+
+/* Standard centered card container used on Home, About Me, Contact, and Gallery */
+.page-block {
+  max-width: 850px;
+  margin: 16px auto;
+  padding: 24px 28px;
+  background-color: #ffffff;
+  border: 2px solid rgb(155, 6, 6);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.page-block h2 {
+  margin-top: 0;
+}
+
+.my-photo {
+  border: solid 2px rgb(145, 26, 26);
+  border-radius: 10px;
+}
+
+/* Primary & outline pill buttons (used on Home page for Resume & GitHub) */
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background-color: rgb(155, 6, 6);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 20px;
+  border: 2px solid rgb(155, 6, 6);
+  font-weight: bold;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cta-btn:hover {
+  background-color: rgb(202, 168, 185);
+  border-color: rgb(202, 168, 185);
+  color: rgb(10, 9, 9);
+}
+
+.cta-btn-outline {
+  background-color: transparent;
+  color: rgb(155, 6, 6);
+}
+
+
+/* HOME PAGE */
+.home {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.home figure {
+  margin: 0;
+}
+
+.home > div:first-child {
+  flex: 0 0 auto; /* Keeps the profile photo at its natural width */
+}
+
+.home > div:last-child {
+  flex: 1; /* Lets the intro text fill the remaining width */
+}
+
+.home ul {
+  list-style-type: disc;
+  padding-left: 22px;
+}
+
+.home .title {
+  text-align: left;
+  font-size: 1.15rem;
+  margin-top: 0;
+}
+
+
+/* ABOUT ME PAGE */
+
+/* 2-column CSS Grid: Biography & Hobbies span full width; Education & Skills sit side by side */
+.about-grid {
+  max-width: 1100px;
+  margin: 8px auto 28px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.about-grid .page-block {
+  max-width: none;
+  margin: 0;
+}
+
+.about-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.bio-layout {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.bio-photo {
+  margin: 0;
+  flex: 0 0 320px;
+}
+
+.bio-photo img {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid rgb(145, 26, 26);
+  display: block;
+}
+
+.bio-text {
+  flex: 1;
+}
+
+.bio-text p:first-child {
+  margin-top: 0;
+}
+
+.bio-text p:last-child {
+  margin-bottom: 0;
+}
+
+.education-text {
+  text-align: center;
+  margin: 24px 0 0;
+  line-height: 1.8;
+}
+
+/* Two-column Skills list inside the Skills card */
+.skills {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 20px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.skills h3 {
+  font-size: 1.12rem;
+  white-space: nowrap;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.skills div ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+/* pill tags for hobbies */
+.hobbies-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.hobbies-list li {
+  background-color: rgb(235, 218, 232);
+  color: rgb(110, 15, 15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+}
+
+/* 3-photo row under Hobbies; object-fit: cover keeps all three the same height */
+.hobby-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.hobby-gallery figure {
+  margin: 0;
+}
+
+.hobby-gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  border: 2px solid rgb(145, 26, 26);
+  display: block;
+}
+
+/* Fine-tune vertical crop so the Pyramids and mountain view stay framed */
+.hobby-gallery img[src="images/hobby-egypt.jpg"] {
+  object-position: center 88%;
+}
+
+.hobby-gallery img[src="images/hobby-hiking.jpg"] {
+  object-position: center 65%;
+}
+
+
+/* PROJECTS PAGE — PROJECT CARDS */
+.projects-github {
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+/* align-items: flex-start lets each card expand independently when Technologies is toggled */
+.projects {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-card {
+  flex: 1 1 300px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 2px solid rgb(155, 6, 6);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover, .project-card.active {
+  transform: translateY(-4px);
+  border-color: #8b1e1e;
+  box-shadow: 0 8px 20px rgba(155, 6, 6, 0.18);
+}
+
+/* App icon + title + clickable GitHub icon aligned horizontally */
+.project-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.project-card-header h3 {
+  margin: 0;
+}
+
+.project-card .project-logo {
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Remove extra top margin on the first paragraph so there's no double gap below the header */
+.project-card > p:first-of-type {
+  margin-top: 0;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  color: rgb(145, 26, 26);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.github-link:hover {
+  color: rgb(10, 9, 9);
+  transform: scale(1.15);
+}
+
+.project-card img {
+  display: block;
+  margin: 6px auto 8px;
+  border-radius: 8px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.project-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+/* margin-top: auto pins the button to the bottom of equal-height cards */
+.details-toggle {
+  display: block;
+  margin: auto auto 0;
+  align-self: center;
+  background-color: rgb(235, 218, 232);
+  color: rgb(110, 15, 15);
+  border: 1px solid rgb(155, 6, 6);
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.details-toggle:hover {
+  background-color: rgb(155, 6, 6);
+  color: #ffffff;
+}
+
+/* Hidden by default; revealed when script.js adds .active to .project-card */
+.project-details {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e0cfd8;
+}
+
+.project-card.active .project-details {
+  display: block;
+}
+
+
+/* PROJECTS PAGE — TABBED 3-PHOTO COVERFLOW GALLERY */
+.gallery, .gallery.page-block {
+  text-align: center;
+  margin: 36px auto 24px;
+  max-width: 1000px;
+}
+
+.gallery-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.gallery-tab {
+  background-color: rgb(235, 218, 232);
+  color: rgb(110, 15, 15);
+  border: 1px solid rgb(155, 6, 6);
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.gallery-tab:hover, .gallery-tab.active {
+  background-color: rgb(155, 6, 6);
+  color: #ffffff;
+}
+
+/* Stage that holds the 3 stacked slides (1 center front, 2 tucked behind left/right) */
+.coverflow-stage {
+  position: relative;
+  height: 300px;
+  max-width: 720px;
+  margin: 0 auto 12px;
+  overflow: hidden;
+}
+
+.coverflow-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  height: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgb(155, 6, 6);
+  background-color: #f8f5f7;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+  cursor: pointer;
+}
+
+.coverflow-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Front-and-center active slide */
+.coverflow-slide.is-center {
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 3;
+  opacity: 1;
+  filter: none;
+}
+
+/* Back-left and back-right slides (scaled down and slightly dimmed) */
+.coverflow-slide.is-left {
+  transform: translate(-102%, -50%) scale(0.8);
+  z-index: 1;
+  opacity: 0.65;
+  filter: brightness(0.88);
+}
+
+.coverflow-slide.is-right {
+  transform: translate(2%, -50%) scale(0.8);
+  z-index: 1;
+  opacity: 0.65;
+  filter: brightness(0.88);
+}
+
+/* Taller phone-shaped layout used for iOS screenshot projects (Personal Cafe & AI Blocker) */
+.coverflow-stage.is-portrait {
+  height: 620px;
+  max-width: 900px;
+}
+
+.coverflow-stage.is-portrait .coverflow-slide {
+  width: 280px;
+  height: 590px;
+  border-radius: 26px;
+}
+
+.coverflow-stage.is-portrait .coverflow-slide.is-left {
+  transform: translate(-126%, -50%) scale(0.84);
+}
+
+.coverflow-stage.is-portrait .coverflow-slide.is-right {
+  transform: translate(26%, -50%) scale(0.84);
+}
+
+#galleryCaption {
+  margin: 4px 0 0;
+  font-style: italic;
+  color: #5a5055;
+}
+
+
+/* CONTACT PAGE */
+.contact-block {
+  max-width: 620px;
+}
+
+.contact-confirm {
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+#contactForm label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input,
+textarea {
+  background-color: rgba(231, 193, 127, 0.22);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #b89a9a;
+  border-radius: 6px;
+}
+
+#contactForm textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+::placeholder {
+  color: rgb(145, 26, 26);
+  opacity: 0.75;
+}
+
+.error {
+  display: block;
+  color: rgb(155, 6, 6);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.submit-button {
+  background-color: rgb(155, 6, 6);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 32px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.submit-button:hover {
+  background-color: rgb(202, 168, 185);
+  color: rgb(10, 9, 9);
+}
+
+
+/*  MESSAGES PAGE (DATABASE TABLE) */
+/* Keeps the table inside the viewport width and scrolls rows internally with borders visible */
+.table-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  max-height: 60vh;
+  margin: 20px auto;
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 2px solid rgb(155, 6, 6);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.messages-table {
+  width: 100%;
+  table-layout: fixed; 
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 1rem;
+}
+
+.messages-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: rgb(155, 6, 6);
+  color: #ffffff;
+  text-align: left;
+  padding: 14px 10px;
+  font-size: 1rem;
+}
+
+.messages-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.messages-table tr:last-child td {
+  border-bottom: none;
+}
+
+.messages-table tr:nth-child(even) td {
+  background-color: #f8f0f5;
+}
+
+.messages-table tr:hover td {
+  background-color: #efdbe7;
+}
+
+/* Balanced column widths across the 6 table columns */
+.messages-table th:nth-child(1),
+.messages-table td:nth-child(1) { width: 6%; }
+
+.messages-table th:nth-child(2),
+.messages-table td:nth-child(2) { width: 11%; }
+
+/* Narrower email column so long addresses wrap neatly without cramping Subject */
+.messages-table th:nth-child(3),
+.messages-table td:nth-child(3) { width: 20%; }
+
+.messages-table td:nth-child(3) {
+  overflow-wrap: anywhere;
+}
+
+.messages-table th:nth-child(4),
+.messages-table td:nth-child(4) {
+  width: 19%;
+  padding-right: 16px;
+}
+
+.messages-table th:nth-child(5),
+.messages-table td:nth-child(5) { width: 26%; }
+
+.messages-table td:nth-child(5) {
+  overflow-wrap: break-word;
+}
+
+.messages-table th:nth-child(6),
+.messages-table td:nth-child(6) { width: 18%; }
+
+.messages-table td:nth-child(6) {
+  color: #666;
+}
+
+
+/* RESPONSIVE RULES (TABLET & MOBILE) */
+@media (max-width: 800px) {
+  .projects {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .project-card {
+    min-height: auto;
+    width: 100%;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bio-layout,
+  .home {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bio-photo {
+    flex: none;
+    max-width: 340px;
+    width: 100%;
+  }
+
+  .hobby-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .skills {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 650px) {
+  .coverflow-stage.is-portrait {
+    height: 480px;
+  }
+
+  .coverflow-stage.is-portrait .coverflow-slide {
+    width: 215px;
+    height: 450px;
+    border-radius: 22px;
+  }
+}
+
+/* Switch top navigation to a collapsible hamburger menu on narrow screens */
+@media (max-width: 600px) {
+  .nav-mobile-bar {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .navigation a {
+    border-top: 1px solid rgba(155, 6, 6, 0.15);
+  }
+}
+
+
+/* DARK MODE THEME 
+   Toggled by adding/removing .dark-mode on <body> in script.js */
+body.dark-mode {
+  background-color: #161114;
+  color: #f3ecee;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4 {
+  color: #f0a6b3;
+}
+
+body.dark-mode a,
+body.dark-mode .github-link {
+  color: #f2b6c1;
+}
+
+body.dark-mode a:hover,
+body.dark-mode .github-link:hover {
+  color: #ffffff;
+}
+
+body.dark-mode #datetime,
+body.dark-mode figcaption,
+body.dark-mode #galleryCaption {
+  color: #bfa8b2;
+}
+
+/* Navigation & Footer */
+body.dark-mode .navigation {
+  background-color: #291d23;
+}
+
+body.dark-mode .nav-brand {
+  color: #f0a6b3;
+}
+
+body.dark-mode .menu-toggle {
+  color: #f2c2cb;
+  border-color: #a61c28;
+}
+
+body.dark-mode .navigation a {
+  color: #f2dce4;
+}
+
+body.dark-mode .navigation a:hover {
+  background-color: #3e2832;
+  color: #ffffff;
+}
+
+body.dark-mode .navigation a.current {
+  background-color: #9b0606;
+  color: #ffffff;
+}
+
+body.dark-mode footer {
+  background-color: #291d23;
+  color: #d6c3cc;
+}
+
+body.dark-mode footer a {
+  color: #f2b6c1;
+}
+
+/* Shared Cards, Project Cards & Photo Borders */
+body.dark-mode .page-block,
+body.dark-mode .project-card {
+  background-color: #21191e;
+  border-color: #a61c28;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .project-card:hover,
+body.dark-mode .project-card.active {
+  border-color: #c92a38;
+  box-shadow: 0 8px 22px rgba(166, 28, 40, 0.28);
+}
+
+body.dark-mode .project-details {
+  border-top-color: #3d2c34;
+}
+
+body.dark-mode .my-photo,
+body.dark-mode .bio-photo img,
+body.dark-mode .hobby-gallery img {
+  border-color: #a61c28;
+}
+
+body.dark-mode .coverflow-slide {
+  background-color: #1a1317;
+  border-color: #a61c28;
+}
+
+/* Pill Buttons, Tabs & Hobby Tags */
+body.dark-mode .gallery-tab,
+body.dark-mode .details-toggle,
+body.dark-mode #themeToggle,
+body.dark-mode #backToTop {
+  background-color: #332028;
+  color: #f2c2cb;
+  border: 1px solid #a61c28;
+}
+
+body.dark-mode .gallery-tab:hover,
+body.dark-mode .gallery-tab.active,
+body.dark-mode .details-toggle:hover,
+body.dark-mode #themeToggle:hover,
+body.dark-mode #backToTop:hover {
+  background-color: #9b0606;
+  border-color: #9b0606;
+  color: #ffffff;
+}
+
+body.dark-mode .hobbies-list li {
+  background-color: #332028;
+  color: #f2c2cb;
+  border: 1px solid #6e343d;
+}
+
+body.dark-mode .cta-btn {
+  background-color: #9b0606;
+  border-color: #9b0606;
+  color: #ffffff;
+}
+
+body.dark-mode .cta-btn:hover {
+  background-color: #c92a38;
+  border-color: #c92a38;
+  color: #ffffff;
+}
+
+body.dark-mode .cta-btn-outline {
+  background-color: transparent;
+  color: #f2c2cb;
+  border-color: #a61c28;
+}
+
+/* Contact Form Fields */
+body.dark-mode .error {
+  color: #ff8fa3;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode #contactForm input,
+body.dark-mode #contactForm textarea {
+  background-color: #1a1317;
+  color: #f3ecee;
+  border: 1px solid #6e343d;
+}
+
+body.dark-mode #contactForm input:focus,
+body.dark-mode #contactForm textarea:focus {
+  outline: none;
+  border-color: #c92a38;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #a68c96;
+}
+
+/* Messages Table */
+body.dark-mode .table-wrapper {
+  background-color: #21191e;
+  border-color: #a61c28;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .messages-table {
+  background-color: #21191e;
+}
+
+body.dark-mode .messages-table th {
+  background-color: #9b0606;
+}
+
+body.dark-mode .messages-table td {
+  border-bottom-color: #3a2b32;
+}
+
+body.dark-mode .messages-table tr:nth-child(even) td {
+  background-color: #2a1f25;
+}
+
+body.dark-mode .messages-table tr:hover td {
+  background-color: #382630;
+}
+
+body.dark-mode .messages-table td:nth-child(6) {
+  color: #bfa8b2;
+}
