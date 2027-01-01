@@ -149,6 +149,43 @@
                             <p><b>Completed</b> December 2026</p>
                         </div>
                     </div>
+
+                    <div class="project-card">
+                        <div class="project-card-header">
+                            <img class="project-logo" src="images/odor-ml-icon.svg" alt="Molecule icon" title="Molecular Odor Prediction">
+                            <h3>Molecular Odor Prediction</h3>
+                            <a class="github-link" href="https://github.com/laurasedra/perfume-odor-ml" target="_blank" aria-label="Molecular Odor Prediction on GitHub" title="View on GitHub">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                            </a>
+                        </div>
+                        <p>
+                            Can you predict what a molecule smells like from its chemical structure alone?
+                            That is an open problem in perfumery, where new scent molecules are still found
+                            largely by trial and error. I built a benchmark that takes a molecule's SMILES
+                            string and predicts 102 odor descriptors, things like "sweet", "woody" or "burnt".
+                        </p>
+                        <p>
+                            I trained two models on the same data and compared them fairly: a Random Forest over
+                            RDKit Morgan fingerprints, and OpenPOM, a graph neural network, trained from scratch.
+                            The test set is split by molecular scaffold, so the model is scored on structures it
+                            has never seen. The fingerprint baseline won, with 0.78 macro ROC-AUC against the
+                            graph network's 0.67 — the expected result with only 138 molecules to learn from.
+                        </p>
+
+                        <div class="project-details">
+                            <h4>Technologies</h4>
+                            <ul>
+                                <li>Python</li>
+                                <li>RDKit</li>
+                                <li>scikit-learn</li>
+                                <li>DeepChem &amp; OpenPOM</li>
+                                <li>PyTorch</li>
+                                <li>Pyrfume</li>
+                                <li>unittest</li>
+                            </ul>
+                            <p><b>Completed:</b> December 2026</p>
+                        </div>
+                    </div>
                 </div>
                 <div class="gallery page-block">
                     <h2>Project Gallery</h2>
