@@ -663,7 +663,8 @@ footer {
 }
 
 .coverflow-stage.is-portrait .coverflow-slide {
-  width: min(280px, 32%);
+  width: auto;
+  aspect-ratio: 1179 / 2556;
   height: 590px;
   border-radius: 26px;
 }
@@ -891,9 +892,27 @@ textarea {
   }
 
   .coverflow-stage.is-portrait .coverflow-slide {
-    width: min(215px, 34%);
     height: 450px;
     border-radius: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .coverflow-stage.is-portrait {
+    height: 360px;
+  }
+
+  .coverflow-stage.is-portrait .coverflow-slide {
+    height: 330px;
+    border-radius: 18px;
+  }
+
+  .coverflow-stage.is-portrait .coverflow-slide.is-left {
+    transform: translate(-118%, -50%) scale(0.84);
+  }
+
+  .coverflow-stage.is-portrait .coverflow-slide.is-right {
+    transform: translate(18%, -50%) scale(0.84);
   }
 }
 
