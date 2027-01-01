@@ -627,6 +627,12 @@ footer {
   display: block;
 }
 
+/* Landscape galleries (charts, screenshots) show the whole image instead of cropping it */
+.coverflow-stage:not(.is-portrait) .coverflow-slide img {
+  object-fit: contain;
+  background-color: #f8f5f7;
+}
+
 /* Front-and-center active slide */
 .coverflow-slide.is-center {
   transform: translate(-50%, -50%) scale(1);
@@ -637,14 +643,14 @@ footer {
 
 /* Back-left and back-right slides (scaled down and slightly dimmed) */
 .coverflow-slide.is-left {
-  transform: translate(-102%, -50%) scale(0.8);
+  transform: translate(-95%, -50%) scale(0.8);
   z-index: 1;
   opacity: 0.65;
   filter: brightness(0.88);
 }
 
 .coverflow-slide.is-right {
-  transform: translate(2%, -50%) scale(0.8);
+  transform: translate(-5%, -50%) scale(0.8);
   z-index: 1;
   opacity: 0.65;
   filter: brightness(0.88);
