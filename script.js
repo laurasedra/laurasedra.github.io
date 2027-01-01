@@ -214,7 +214,9 @@ if (coverflowStage) {
 
 /* CONTACT FORM CLIENT-SIDE VALIDATION
    Validates Name (min 3 chars), Email (valid format), Subject (required),
-   and Message (min 20 chars) before opening a pre-filled email. */
+   and Message (min 20 chars) before emailing the message to me through Web3Forms. */
+// Public form ID from web3forms.com (safe to be visible, it is not a password)
+const WEB3FORMS_KEY = "c2bfd15a-4343-4b67-806f-9e7bd1f4e615";
 const contactForm = document.getElementById("contactForm");
 
 function showError(id, message) {
@@ -266,17 +268,38 @@ if (contactForm) {
       isValid = false;
     }
 
-    // GitHub Pages has no server to submit to, so never submit the form itself
+    // Send the message with fetch() so the visitor stays on this page
     event.preventDefault();
     if (!isValid) return;
 
-    // Open the visitor's email app with the message already filled in
-    const body = message + "\n\nFrom: " + name + " (" + email + ")";
-    window.location.href = "mailto:laurasedra9@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    const status = document.getElementById("formStatus");
+    const button = contactForm.querySelector(".submit-button");
+    button.disabled = true;
+    status.textContent = "Sending...";
 
-    document.getElementById("formStatus").textContent =
-      "Your email app should open with this message ready to send. If it doesn't, email me at laurasedra9@gmail.com.";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        name: name,
+        email: email,
+        subject: "Portfolio: " + subject,
+        message: message,
+        botcheck: document.getElementById("botcheck").checked
+      })
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        if (!data.success) throw new Error(data.message);
+        status.textContent = "Thank you, " + name + "! Your message was sent.";
+        contactForm.reset();
+      })
+      .catch(function () {
+        // Keep what they typed and give them another way to reach me
+        status.textContent = "Sorry, that didn't send. Please email me at laurasedra9@gmail.com.";
+      })
+      .finally(function () { button.disabled = false; });
   });
 }
 
